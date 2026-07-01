@@ -1,0 +1,36 @@
+﻿<UserControl x:Class="FollowBot.FollowBotGui"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:maControls="http://metro.mahapps.com/winfx/xaml/controls"
+             xmlns:settingsPath="clr-namespace:FollowBot"
+             mc:Ignorable="d" 
+             d:DesignHeight="Auto" d:DesignWidth="Auto">
+    <Grid DataContext="{x:Static settingsPath:FollowBotSettings.Instance}">
+        <TabControl>
+            <TabItem Header="General" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <StackPanel>
+                    
+                    <WrapPanel>
+                        <Label Content="Invite Whitelist:"/>
+                        <TextBox Text="{Binding Path=InviteWhiteList, Mode=TwoWay}" MinWidth="100" MaxWidth="200" ToolTip="If the list is empty,the bot will accept any invite, otherwise he will accept invite only from the name in the list."/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <Label Content="Follow Distance:"/>
+                        <TextBox Text="{Binding Path=FollowDistance, Mode=TwoWay}" MinWidth="25" MaxWidth="50"/>
+                    </WrapPanel>
+                    <WrapPanel>
+                        <Label Content="Max combat Distance:"/>
+                        <TextBox Text="{Binding Path=MaxCombatDistance, Mode=TwoWay}" MinWidth="25" MaxWidth="50"/>
+                    </WrapPanel>
+                    <Label Content="Party role:   "></Label>
+                    <CheckBox Content="Kill Monsters" Margin="10,0,0,0" IsChecked="{Binding Path=ShouldKill, Mode=TwoWay}"></CheckBox>
+                </StackPanel>
+
+            </TabItem>
+        </TabControl>
+
+
+    </Grid>
+</UserControl>
